@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>March Madness Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>March Madness Explorer</h1>
+        <p class="subtitle">NCAA Tournament History 1985&ndash;2025</p>
+        <nav>
+            <button class="nav-btn active" data-section="brackets">Brackets by Year</button>
+            <button class="nav-btn" data-section="seeds">Seed Stats</button>
+            <button class="nav-btn" data-section="questions">Ask a Question</button>
+            <button class="nav-btn" data-section="heatmap">Seed vs Seed</button>
+            <button class="nav-btn" data-section="upsets">Famous Upsets</button>
+            <button class="nav-btn" data-section="facts">Fun Facts</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- BRACKETS BY YEAR -->
+        <section id="brackets" class="section active">
+            <div class="year-selector">
+                <button id="prev-year" class="arrow-btn">&larr;</button>
+                <select id="year-select"></select>
+                <button id="next-year" class="arrow-btn">&rarr;</button>
+            </div>
+            <div id="bracket-display" class="bracket-card"></div>
+        </section>
+
+        <!-- SEED STATS -->
+        <section id="seeds" class="section">
+            <h2>How Does Each Seed Perform?</h2>
+            <p class="section-intro">Click any seed to see its full tournament history.</p>
+            <div id="seed-grid" class="seed-grid"></div>
+            <div id="seed-detail" class="seed-detail-card hidden"></div>
+            <div class="chart-container">
+                <h3>Win % by Seed Across Rounds</h3>
+                <p class="chart-subtitle">Click a seed in the legend to show/hide it</p>
+                <div class="chart-canvas-wrap">
+                    <canvas id="seed-line-chart"></canvas>
+                </div>
+                <div id="chart-legend" class="chart-legend"></div>
+            </div>
+        </section>
+
+        <!-- ASK A QUESTION -->
+        <section id="questions" class="section">
+            <h2>Ask a Question</h2>
+            <p class="section-intro">Pick a question or type your own to explore the data!</p>
+            <div class="question-buttons">
+                <button class="q-btn" data-q="ff1">How often do #1 seeds make the Final Four?</button>
+                <button class="q-btn" data-q="champ1">How often do #1 seeds win it all?</button>
+                <button class="q-btn" data-q="upset16">Has a #16 seed ever beaten a #1 seed?</button>
+                <button class="q-btn" data-q="upset15">How often do #15 seeds beat #2 seeds?</button>
+                <button class="q-btn" data-q="cinderella">What's the lowest seed to win the championship?</button>
+                <button class="q-btn" data-q="allones">Have all four #1 seeds ever made the Final Four?</button>
+                <button class="q-btn" data-q="noones">Has there been a Final Four with no #1 seeds?</button>
+                <button class="q-btn" data-q="repeat">Has any team won back-to-back championships?</button>
+                <button class="q-btn" data-q="mostchamps">Which teams have won the most championships?</button>
+                <button class="q-btn" data-q="seed5">Why haven't 5-seeds ever won it all?</button>
+                <button class="q-btn" data-q="eleven">How do 11-seeds do compared to 10-seeds?</button>
+                <button class="q-btn" data-q="coinflip">What's the closest matchup in Round 1?</button>
+            </div>
+            <div id="answer-box" class="answer-box hidden"></div>
+        </section>
+
+        <!-- SEED VS SEED HEATMAP -->
+        <section id="heatmap" class="section">
+            <h2>Seed vs Seed Matchups</h2>
+            <p class="section-intro">Win % for the row seed against the column seed (all rounds combined). Hover for details.</p>
+            <div id="heatmap-display" class="heatmap-wrap"></div>
+        </section>
+
+        <!-- FAMOUS UPSETS -->
+        <section id="upsets" class="section">
+            <h2>Famous Upsets</h2>
+            <div id="upsets-display"></div>
+        </section>
+
+        <!-- FUN FACTS -->
+        <section id="facts" class="section">
+            <h2>Fun Facts</h2>
+            <div id="facts-display"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built by Emerson with Claude Code | Data: 1985&ndash;2025 NCAA Tournaments</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
